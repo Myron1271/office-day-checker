@@ -85,12 +85,13 @@
     el.monthLabel.textContent = MONTHS[viewMonth] + ' ' + viewYear;
     el.prevLabel.textContent = MONTHS[(viewMonth + 11) % 12];
     el.nextLabel.textContent = MONTHS[(viewMonth + 1) % 12];
-    el.todayBtn.hidden = viewYear === today.getFullYear() && viewMonth === today.getMonth();
+    // visibility i.p.v. hidden: de knop houdt zijn plek, zodat niets verspringt
+    el.todayBtn.style.visibility = (viewYear === today.getFullYear() && viewMonth === today.getMonth()) ? 'hidden' : 'visible';
 
     const firstWeekday = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7; // ma = 0
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
     const daysInPrev = new Date(viewYear, viewMonth, 0).getDate();
-    const cells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+    const cells = 42; // altijd 6 weken, zodat de knoppen eronder nooit verspringen
 
     const frag = document.createDocumentFragment();
     for (let i = 0; i < cells; i++) {
@@ -122,7 +123,7 @@
     el.grid.replaceChildren(frag);
 
     el.app.classList.toggle('is-locked', month.locked);
-    el.lockBanner.hidden = !month.locked;
+    el.lockBanner.textContent = month.locked ? '🔒 Deze maand is vergrendeld' : 'Tik op een dag om hem te markeren';
     el.lockBtn.textContent = month.locked ? '🔓 Maand ontgrendelen' : '🔒 Maand vergrendelen';
     el.lockStatus.textContent = month.locked ? 'Vergrendeld' : 'Open';
     el.officeCount.textContent = month.days.length;

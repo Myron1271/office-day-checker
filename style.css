@@ -38,7 +38,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Header */
 .month-header {
   text-align: center;
-  min-height: 56px;
+  height: 64px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -177,10 +177,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lock-banner {
   margin: 10px 0 2px;
   text-align: center;
-  font-size: 0.9rem;
-  color: var(--locked);
-  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+.is-locked .lock-banner { color: var(--locked); font-weight: 500; }
 
 /* Lock button */
 .lock-btn {

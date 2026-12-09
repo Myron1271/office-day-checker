@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Kantoordagen",
-  "short_name": "Kantoordagen",
+  "name": "Thuiswerkdagen",
+  "short_name": "Thuiswerkdagen",
   "description": "Houd snel bij op welke dagen je thuis hebt gewerkt.",
   "lang": "nl",
   "start_url": "./",
