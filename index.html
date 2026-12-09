@@ -13,12 +13,8 @@
 <body>
   <main class="app">
     <header class="month-header">
-      <button class="nav-btn" id="prevBtn" type="button" aria-label="Vorige maand">&#8249;</button>
-      <div class="month-title">
-        <h1 id="monthLabel">Maand</h1>
-        <button class="today-btn" id="todayBtn" type="button" hidden>Naar vandaag</button>
-      </div>
-      <button class="nav-btn" id="nextBtn" type="button" aria-label="Volgende maand">&#8250;</button>
+      <h1 id="monthLabel">Maand</h1>
+      <button class="today-btn" id="todayBtn" type="button" hidden>Naar vandaag</button>
     </header>
 
     <section class="summary" aria-label="Overzicht">
@@ -45,6 +41,11 @@
     </section>
 
     <button class="lock-btn" id="lockBtn" type="button">Maand vergrendelen</button>
+
+    <nav class="month-nav" aria-label="Maandnavigatie">
+      <button class="nav-btn" id="prevBtn" type="button">&#8249; <span id="prevLabel">Vorige</span></button>
+      <button class="nav-btn" id="nextBtn" type="button"><span id="nextLabel">Volgende</span> &#8250;</button>
+    </nav>
   </main>
 
   <script src="script.js"></script>

@@ -18,6 +18,8 @@
     monthLabel: document.getElementById('monthLabel'),
     prevBtn: document.getElementById('prevBtn'),
     nextBtn: document.getElementById('nextBtn'),
+    prevLabel: document.getElementById('prevLabel'),
+    nextLabel: document.getElementById('nextLabel'),
     todayBtn: document.getElementById('todayBtn'),
     lockBtn: document.getElementById('lockBtn'),
     lockBanner: document.getElementById('lockBanner'),
@@ -81,6 +83,8 @@
     const selected = new Set(month.days);
 
     el.monthLabel.textContent = MONTHS[viewMonth] + ' ' + viewYear;
+    el.prevLabel.textContent = MONTHS[(viewMonth + 11) % 12];
+    el.nextLabel.textContent = MONTHS[(viewMonth + 1) % 12];
     el.todayBtn.hidden = viewYear === today.getFullYear() && viewMonth === today.getMonth();
 
     const firstWeekday = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7; // ma = 0
@@ -158,27 +162,7 @@
   }
 
   // ---------- Events ----------
-  // Swipen tussen maanden: naar links = volgende maand, naar rechts = vorige maand
-  let touchX = null, touchY = null, swiped = false;
-  el.app.addEventListener('touchstart', function (e) {
-    if (e.touches.length !== 1) { touchX = null; return; }
-    touchX = e.touches[0].clientX;
-    touchY = e.touches[0].clientY;
-    swiped = false;
-  }, { passive: true });
-  el.app.addEventListener('touchend', function (e) {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    const dy = e.changedTouches[0].clientY - touchY;
-    touchX = null;
-    if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      swiped = true; // voorkomt dat een swipe ook een dag aan/uit zet
-      shiftMonth(dx < 0 ? 1 : -1);
-    }
-  }, { passive: true });
-
   el.grid.addEventListener('click', function (e) {
-    if (swiped) { swiped = false; return; }
     const btn = e.target.closest('.day');
     if (!btn || !btn.dataset.day) return;
     toggleDay(Number(btn.dataset.day));

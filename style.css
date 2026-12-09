@@ -33,22 +33,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex;
   flex-direction: column;
   gap: 14px;
-  min-height: 100vh;
-  min-height: 100dvh;
-  touch-action: pan-y; /* horizontaal vegen is voor maandwissel */
 }
 
 /* Header */
 .month-header {
+  text-align: center;
+  min-height: 56px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.month-title { text-align: center; flex: 1; }
-
-.month-title h1 {
+.month-header h1 {
   margin: 0;
   font-size: 1.4rem;
   font-weight: 600;
@@ -64,17 +60,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 4px 8px;
 }
 
+/* Maandnavigatie onderaan */
+.month-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
 .nav-btn {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  height: 52px;
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface);
-  font-size: 1.8rem;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  padding: 0 0 4px;
+  font-weight: 600;
+  text-transform: capitalize;
 }
 .nav-btn:active { background: var(--border); }
 
