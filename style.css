@@ -101,6 +101,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #officeCount { color: var(--green); }
 .is-locked .stat-status { color: var(--locked); }
 
+/* Vergoeding */
+.allowance {
+  margin: 0;
+  padding: 10px 12px;
+  text-align: center;
+  background: var(--green-soft);
+  border: 1px solid #cfe8da;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+.allowance strong { color: var(--green-dark); font-size: 1.1rem; }
+.allowance-rate { display: block; font-size: 0.75rem; color: var(--muted); }
+
 /* Calendar */
 .calendar {
   background: var(--surface);

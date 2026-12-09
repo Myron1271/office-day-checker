@@ -2,6 +2,8 @@
   'use strict';
 
   const STORAGE_KEY = 'officeDayTracker.v1';
+  const RATE_CENTS = 249; // thuiswerkvergoeding per dag: € 2,49
+  const euro = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' });
   const MONTHS = ['januari', 'februari', 'maart', 'april', 'mei', 'juni',
     'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 
@@ -25,7 +27,9 @@
     lockBanner: document.getElementById('lockBanner'),
     officeCount: document.getElementById('officeCount'),
     workdayCount: document.getElementById('workdayCount'),
-    lockStatus: document.getElementById('lockStatus')
+    lockStatus: document.getElementById('lockStatus'),
+    allowanceAmount: document.getElementById('allowanceAmount'),
+    allowanceRate: document.getElementById('allowanceRate')
   };
 
   // ---------- Storage ----------
@@ -128,6 +132,9 @@
     el.lockStatus.textContent = month.locked ? 'Vergrendeld' : 'Open';
     el.officeCount.textContent = month.days.length;
     el.workdayCount.textContent = countWorkdays(viewYear, viewMonth);
+    // Rekenen in centen voorkomt afrondingsfouten
+    el.allowanceAmount.textContent = euro.format(month.days.length * RATE_CENTS / 100);
+    el.allowanceRate.textContent = '(' + month.days.length + ' × ' + euro.format(RATE_CENTS / 100) + ')';
   }
 
   // ---------- Actions ----------
