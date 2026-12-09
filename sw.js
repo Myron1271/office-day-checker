@@ -1,6 +1,6 @@
 // Service worker: bewaart de app-bestanden zodat de app offline werkt.
 // Verhoog CACHE_VERSION bij elke wijziging aan de bestanden.
-const CACHE_VERSION = 'kantoordagen-v1';
+const CACHE_VERSION = 'kantoordagen-v2';
 const FILES = [
   './',
   './index.html',

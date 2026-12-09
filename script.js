@@ -158,7 +158,27 @@
   }
 
   // ---------- Events ----------
+  // Swipen tussen maanden: naar links = volgende maand, naar rechts = vorige maand
+  let touchX = null, touchY = null, swiped = false;
+  el.app.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { touchX = null; return; }
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+    swiped = false;
+  }, { passive: true });
+  el.app.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    touchX = null;
+    if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      swiped = true; // voorkomt dat een swipe ook een dag aan/uit zet
+      shiftMonth(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
   el.grid.addEventListener('click', function (e) {
+    if (swiped) { swiped = false; return; }
     const btn = e.target.closest('.day');
     if (!btn || !btn.dataset.day) return;
     toggleDay(Number(btn.dataset.day));
@@ -181,6 +201,12 @@
 
   // Offline-ondersteuning (werkt alleen via http/https, niet bij openen als bestand)
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    // Is er een nieuwe versie geïnstalleerd, herlaad dan één keer zodat je die meteen ziet
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadController && !reloaded) { reloaded = true; location.reload(); }
+    });
     navigator.serviceWorker.register('sw.js').catch(function () {});
   }
 })();
