@@ -115,7 +115,7 @@
         const on = selected.has(d);
         if (on) btn.classList.add('office');
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        btn.setAttribute('aria-label', d + ' ' + MONTHS[viewMonth] + (on ? ', op kantoor' : ''));
+        btn.setAttribute('aria-label', d + ' ' + MONTHS[viewMonth] + (on ? ', thuiswerkdag' : ''));
       }
       frag.appendChild(btn);
     }
